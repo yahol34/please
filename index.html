@@ -174,48 +174,56 @@
     const SOBRES = [
       {
         label: "Carta 1",
+        heart: "❤️",
         title: "Lo que me pesa decirte 🤍",
         body: "Me gustas mucho a un que sé que a principios yo nose como me notabas pero yo creo q fui fría porque no te daba como el amor q tú querías y yo si quisiera realmente regresar contigo aún q ya es muy tarde pero quisiera saber, y eres la primera persona de la que me enamoro realmente",
         sign: "Perdón por lo que dolió 🤍"
       },
       {
         label: "Carta 2",
+        heart: "🩷",
         title: "Primer amor 🤍",
         body: "Para mí eres el mejor niño. Realmente me he enamorado de ti y te he amado, aunque hayas estado con otras personas; yo te he amado en silencio. Y si no me aceptas, entonces te esperaré, porque tú fuiste mi primer amor y mi primer novio.",
         sign: "En silencio, pero de verdad 🤍"
       },
       {
         label: "Carta 3",
+        heart: "🧡",
         title: "Una confesión sincera 🤍",
         body: "De ti me enamoré realmente, sin filtros ni excusas. Psss nunca me le había declarado ni dicho a alguien que me gusta como lo estoy haciendo contigo hoy; me da nervios, me tiembla un poco el orgullo, pero ya no quería guardármelo. No busco borrar lo que pasó, solo quiero que sepas que lo que siento por ti es real y que, pase lo que pase, dejaste una marca que no se va.",
         sign: "Primera vez diciéndolo así 🤍"
       },
       {
         label: "Poema",
+        heart: "💛",
         title: "Entre constelaciones 🤍",
         body: "No siempre supe cuidar\nla luz que me diste un día,\npero hoy entiendo el lugar\ndonde tu calma vivía.\n\nTe quise en cada silencio,\nme duele lo que falló,\ny aun si el tiempo tarda un tercio\nde lo que el alma esperó,\nsigues siendo el primer nombre\nque me enseñó a amar mejor.",
         sign: "Versos que no se apagan ✨"
       },
       {
         label: "Carta 5",
+        heart: "💚",
         title: "Sin prisa 🤍",
         body: "No te escribo para presionarte ni para exigirte una respuesta rápida. Solo quería que supieras que sigo pensando en los días buenos, en tu forma de estar y en lo mucho que valoro haberte conocido.",
         sign: "Sin prisas, con respeto 🤍"
       },
       {
         label: "Carta 6",
+        heart: "💙",
         title: "Lo que aprendí 🤍",
         body: "Querer bien también es aprender a escuchar, a soltar el ego y a hacerse cargo de las heridas. Gracias por haberme enseñado, incluso cuando no supe estar a la altura.",
         sign: "Creciendo por dentro 🤍"
       },
       {
         label: "Carta 7",
+        heart: "🩵",
         title: "Si algún día vuelves 🤍",
         body: "Si el camino nos vuelve a cruzar, me gustaría recibirte con más calma, más cuidado y menos miedo. Y si no, igual te deseo paz y cosas bonitas.",
         sign: "Puerta abierta, sin cadenas ✨"
       },
       {
         label: "Carta 8",
+        heart: "💜",
         title: "Un detalle más 🤍",
         body: "A veces las palabras llegan tarde, pero cuando nacen honestas siguen valiendo. Gracias por existir en mi historia.",
         sign: "Siempre en mi historia 🤍"
@@ -550,7 +558,7 @@
       startTime = performance.now();
     });
 
-    function drawEnvelope(ctx, x, y, width, height, label, alpha) {
+    function drawEnvelope(ctx, x, y, width, height, heart, alpha) {
       const r = Math.max(3, 6 * (width / 82));
       ctx.save();
       ctx.globalAlpha = alpha;
@@ -602,7 +610,13 @@
       ctx.textBaseline = "middle";
       ctx.fillText("♥", width / 2, height * 0.56);
 
-
+      if (heart && width > 20) {
+        const badgeSize = Math.max(10, Math.round(height * 0.34));
+        ctx.font = `${badgeSize}px sans-serif`;
+        ctx.shadowColor = "rgba(0, 0, 0, 0.7)";
+        ctx.shadowBlur = 8;
+        ctx.fillText(heart, width / 2, height + Math.max(10, height * 0.3));
+      }
 
       ctx.restore();
     }
@@ -827,7 +841,7 @@
           const envH = 62 * p.scale * (0.55 + 0.45 * cardsP);
           item.screenW = envW;
           item.screenH = envH;
-          drawEnvelope(ctx, p.x, p.y, envW, envH, item.label, cardsP);
+          drawEnvelope(ctx, p.x, p.y, envW, envH, item.heart, cardsP);
         }
       }
 
